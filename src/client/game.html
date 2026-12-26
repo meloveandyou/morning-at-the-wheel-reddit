@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morning at the Wheel</title>
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="A pot on a potter's wheel. Drag the clay, or use up and down to choose a height, left and right to squeeze or swell, shift with up or down to pull or press. Keys 1 to 4 pick hands, rib, comb or needle; with the rib or comb, left and right smooth or cut rings at that height; with the needle, left or right cuts the rim there. C changes the clay and S opens the shop. M switches between orders and the free studio, and G opens your gallery."></canvas>
+<div id="order" role="region" aria-label="Customer order">
+<div id="oTop"><button type="button" id="oHead" aria-expanded="true" aria-controls="oBody"><span id="oWho"></span><span id="oChev" aria-hidden="true"></span></button><button type="button" class="pill" id="oMode" aria-keyshortcuts="M">Free studio</button></div>
+<p id="oMsg" hidden></p>
+<div id="oBody">
+<svg id="oRef" viewBox="-1.45 -2.6 2.9 2.7" aria-hidden="true"></svg>
+<div id="oSpecs"><div id="oRows"></div><p id="oYou"></p><button type="button" id="oSwap" hidden>Swap order (free)</button><div id="oFree" hidden><button type="button" class="pill" id="oIdea">Give me an idea</button><button type="button" class="pill" id="oGal" aria-keyshortcuts="G">Gallery</button></div></div>
+</div>
+</div>
+<p id="oLive" class="sr" aria-live="polite"></p>
+<div id="bench" role="group" aria-label="Tools and clay"><button type="button" id="bClay"><span class="dot" id="clayDot" aria-hidden="true"></span><span id="clayName"></span></button><button type="button" id="bShop" aria-keyshortcuts="S">Shop</button></div>
+<div id="shop" role="dialog" aria-modal="true" aria-labelledby="shopT" hidden>
+<div id="shopBox">
+<div id="shopHead"><h2 id="shopT">Studio shop</h2><p id="shopCoins"></p><button type="button" id="shopClose">Close</button></div>
+<div id="shopList"></div>
+</div>
+</div>
+<div id="gal" role="dialog" aria-modal="true" aria-labelledby="galT" hidden>
+<div id="galBox">
+<div id="galHead"><h2 id="galT">Your gallery</h2><button type="button" id="galClose">Close</button></div>
+<div id="galList"></div>
+</div>
+</div>
+<div id="ui">
+<div id="tiles" role="group" aria-label="Glazes" hidden></div>
+<div id="row">
+<button type="button" class="main" id="bGlaze">Glaze</button>
+<button type="button" id="bChange" hidden>Change glaze</button>
+<button type="button" class="main" id="bFire" hidden>Fire</button>
+<button type="button" id="bBack" hidden>Back</button>
+<button type="button" class="main heat" id="bLow" data-h="1" aria-label="Low fire, about 1000 degrees" hidden>Low</button>
+<button type="button" class="main heat" id="bMid" data-h="2" aria-label="Mid fire, about 1220 degrees" hidden>Mid</button>
+<button type="button" class="main heat" id="bHigh" data-h="3" aria-label="High fire, about 1300 degrees" hidden>High</button>
+<button type="button" class="main" id="bNew" hidden>New clay</button>
+</div>
+<p id="hint">Drag the clay</p>
+</div>
+<p id="no" hidden>This potter's wheel needs WebGL, which isn't available here.</p>
+<script type="module" src="game.ts"></script>
+</body>
+</html>
